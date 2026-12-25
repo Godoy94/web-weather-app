@@ -1,5 +1,7 @@
 # Horizonte
 
+![Horizonte mostrando a previsão atual de São Paulo e as próximas 24 horas (versão Angular)](docs/screenshot.png)
+
 Previsão do tempo em três versões do mesmo aplicativo: Angular, React e Vue.
 
 O Horizonte mostra a condição atual, as próximas 24 horas e os próximos 7 dias. Dá para buscar uma cidade com autocomplete, usar a localização do navegador, alternar entre °C e °F e guardar cidades recentes e favoritas neste dispositivo. Os dados vêm da [Open-Meteo](https://open-meteo.com/) (previsão e geocodificação), sem chave de API.
@@ -45,6 +47,7 @@ npm start
 Abre em `http://127.0.0.1:4200/`.
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```
@@ -75,6 +78,7 @@ npm run dev
 Abre em `http://127.0.0.1:5174/`.
 
 ```bash
+npm run lint
 npm test
 npm run build
 ```
@@ -85,11 +89,11 @@ Na primeira visita, sem cidade salva, a previsão começa em São Paulo.
 
 Cada pasta tem `npm test`. O comando roda a suíte inteira uma vez e sai; não fica observando arquivo.
 
-No Angular o Vitest sobe pelo `ng test`. No React e no Vue é o Vitest com a Testing Library. Antes de publicar, o React ainda aceita `npm run lint`. Os três aceitam `npm run build`.
+No Angular o Vitest sobe pelo `ng test`. No React e no Vue é o Vitest com a Testing Library. Os três aceitam `npm run lint` (oxlint). Os três aceitam `npm run build`.
 
 A regra — código do tempo, temperatura, horas, leitura do JSON, favoritos e geolocalização — é testada direto, como função. A tela cobre a busca (teclado, texto curto, lista vazia e falha da rede), o carregamento, a previsão, a troca de °C e °F, os favoritos, as recentes e a localização do navegador. As chamadas à Open-Meteo são simuladas, inclusive uma resposta que chega atrasada.
 
-O GitHub Actions, em `.github/workflows/ci.yml`, instala as dependências, faz o build e roda os testes das três versões. No React o lint entra no mesmo job.
+O GitHub Actions, em `.github/workflows/ci.yml`, instala as dependências e roda lint, build e testes das três versões no Node 22.
 
 ## Publicar na Vercel
 

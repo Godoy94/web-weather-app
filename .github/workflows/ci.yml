@@ -25,23 +25,22 @@ jobs:
         include:
           - nome: Angular
             dir: angular
-            lint: false
+            lint: true
           - nome: React
             dir: react
             lint: true
           - nome: Vue
             dir: vue
-            lint: false
+            lint: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: ${{ matrix.dir }}/package-lock.json
       - run: npm ci
       - name: Lint
-        if: matrix.lint
         run: npm run lint
       - name: Build
         run: npm run build
